@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard de Cartera</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+
+        <h1>Dashboard de Cartera</h1>
+
+        <div class="mt-3 mb-4">
+            <button class="btn btn-primary me-2" onclick="cargarTodos()">Todos</button>
+            <button class="btn btn-danger me-2" onclick="cargarMorosos()">Morosos</button>
+            <button class="btn btn-success me-2" onclick="cargarEstadisticas()">Estadísticas</button>
+            <button class="btn btn-dark me-2" onclick="cargarTop()">Top deudores</button>
+        </div>
+
+        <div class="card shadow-sm mt-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 text-secondary" id="tituloResultado">Resultado del Reporte</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="tablaResultados">
+                        <thead class="table-light" id="cabeceraTabla">
+                        </thead>
+                        <tbody id="cuerpoTabla">
+                            <tr>
+                                <td class="text-muted p-4 text-center">Presiona un botón para cargar la información analítica.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4 g-3">
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="text-muted small text-uppercase fw-bold">Total clientes</h5>
+                        <h2 id="totalClientes" class="fw-bold text-dark">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="text-muted small text-uppercase fw-bold">Total deuda</h5>
+                        <h2 id="totalDeuda" class="fw-bold text-success">$ 0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="text-muted small text-uppercase fw-bold">Morosos</h5>
+                        <h2 id="morosos" class="fw-bold text-danger">0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mt-4 mb-5">
+            <div class="card-body">
+                <h3 class="card-title text-secondary mb-4">Clientes por Estado</h3>
+                <div style="position: relative; height: 350px; width: 100%;">
+                    <canvas id="graficaEstados"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="/js/app.js"></script>
+
+</body>
+
+</html>
